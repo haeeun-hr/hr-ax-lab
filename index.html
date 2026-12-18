@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HR × AX Lab</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* VOICE everyday-professional, 실무자의 연구노트
+   IDEA 인사팀장의 실험 노트: 문제 → 도구 → 결과 카드가 쌓이는 아카이브
+   PICTURE 시트·웹앱·레터 카드가 사람 노드로 이어지는 실험대 일러스트
+   COLOUR 흰 바탕, 베이지 #efe4d2 밴드, 잉크 #17140f, 주황 #f26b1d 강조
+   TYPE Pretendard 800 제목 + Pretendard 본문
+   LAYOUT 상단 내비 → 제목·그림 밴드 → 탭·검색 → 글 목록 2열, 폰에서는 1열 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15120e);--ink:light-dark(#17140f,#f3ede4);--soft:light-dark(#6b6358,#b3a998);--band:light-dark(#efe4d2,#2a231a);--line:light-dark(#e2d8c8,#3a3127);--acc:#f26b1d;--card:light-dark(#fffdf9,#1d1914)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.02em}
+.logo b{color:var(--acc)}
+.logo{display:inline-flex;align-items:center;gap:10px}
+.mono{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;position:relative;flex:none}
+.mono::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--soft)}
+.nav a:hover{background:var(--band);color:var(--ink)}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home"><span class="mono" aria-hidden="true">H</span><span>HR <b>×</b> AX Lab</span></a>
+  <nav class="nav"><a href="#home">글 목록</a><a href="#about">About</a></nav>
+</div></header>
+
+<style>
+.hero{background:var(--band)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:clamp(32px,5vw,64px)}
+.hero h1{font-size:clamp(32px,4.6vw,50px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px;font-weight:800;text-wrap:balance}
+.hero p{margin:0 0 22px;color:var(--soft);font-size:17px;max-width:34em}
+.stats{display:flex;gap:28px;flex-wrap:wrap}
+.stats div{font-size:14px;color:var(--soft)}
+.stats strong{display:block;font-size:26px;color:var(--ink);font-weight:800;letter-spacing:-.02em}
+.art{width:100%;height:auto;display:block}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+</style>
+<section class="hero" id="home"><div class="wrap">
+  <div>
+    <h1>인사팀장이 AI로 인사를 바꾸는 기록</h1>
+    <p>평가·보상·조직문화 현장에서 직접 만든 HR 도구와 그 과정에서 얻은 질문을 남깁니다. 코드를 몰라도 시작할 수 있는 방법을 공유합니다.</p>
+    <div class="stats"><div><strong id="nPost">0</strong>기록</div><div><strong>10년+</strong>인사 실무</div><div><strong>3개</strong>업종 경험</div></div>
+  </div>
+  <svg class="art" viewBox="0 0 520 360" role="img" aria-label="시트, 웹앱, 레터 카드가 구성원 노드로 연결되는 실험대 그림">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#f3e7d5"/></linearGradient>
+      <g id="person"><circle cx="0" cy="-10" r="9" fill="#17140f"/><path d="M-14 14 Q0 -6 14 14 Z" fill="#17140f"/></g>
+    </defs>
+    <ellipse cx="260" cy="330" rx="230" ry="16" fill="#17140f" opacity=".08"/>
+    <rect x="40" y="250" width="440" height="70" rx="10" fill="#d9c7aa"/>
+    <rect x="40" y="250" width="440" height="12" rx="6" fill="#e8d9c1"/>
+    <g transform="translate(70 110) rotate(-6)"><rect width="130" height="150" rx="10" fill="url(#g1)" stroke="#cdb894"/><rect x="14" y="16" width="102" height="10" rx="3" fill="#17140f"/>
+      <g fill="#e2d3ba"><rect x="14" y="40" width="46" height="14"/><rect x="66" y="40" width="50" height="14"/><rect x="14" y="60" width="46" height="14"/><rect x="66" y="60" width="50" height="14"/><rect x="14" y="80" width="46" height="14"/><rect x="66" y="80" width="50" height="14"/></g>
+      <rect x="66" y="100" width="50" height="14" fill="#f26b1d"/><text x="14" y="140" font-size="12" fill="#6b6358" font-family="Pretendard,sans-serif">시트</text></g>
+    <g transform="translate(195 70)"><rect width="140" height="175" rx="12" fill="#17140f"/><rect x="10" y="12" width="120" height="150" rx="6" fill="#fffaf2"/>
+      <rect x="22" y="26" width="70" height="9" rx="3" fill="#17140f"/>
+      <g fill="#efe4d2"><rect x="22" y="46" width="96" height="22" rx="4"/><rect x="22" y="74" width="96" height="22" rx="4"/></g>
+      <rect x="22" y="46" width="62" height="22" rx="4" fill="#f26b1d"/><rect x="22" y="74" width="40" height="22" rx="4" fill="#d9c7aa"/>
+      <rect x="22" y="128" width="96" height="22" rx="11" fill="#17140f"/><text x="70" y="143" font-size="11" fill="#fff" text-anchor="middle" font-family="Pretendard,sans-serif">기록하기</text>
+      <text x="22" y="116" font-size="11" fill="#6b6358" font-family="Pretendard,sans-serif">웹앱</text></g>
+    <g transform="translate(345 120) rotate(7)"><rect width="120" height="130" rx="10" fill="url(#g1)" stroke="#cdb894"/><path d="M14 22 L60 52 L106 22" fill="none" stroke="#f26b1d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <g fill="#e2d3ba"><rect x="14" y="70" width="92" height="8" rx="3"/><rect x="14" y="86" width="72" height="8" rx="3"/></g><text x="14" y="118" font-size="12" fill="#6b6358" font-family="Pretendard,sans-serif">레터</text></g>
+    <g stroke="#f26b1d" stroke-width="2" stroke-dasharray="4 5" fill="none"><path d="M135 265 Q150 290 175 296"/><path d="M265 248 L265 288"/><path d="M405 258 Q390 290 360 296"/></g>
+    <g><use href="#person" x="190" y="300"/><use href="#person" x="265" y="300"/><use href="#person" x="340" y="300"/></g>
+    <circle cx="430" cy="66" r="22" fill="#f26b1d"/><path d="M430 52 L434 62 L444 66 L434 70 L430 80 L426 70 L416 66 L426 62 Z" fill="#fff"/>
+  </svg>
+</div></section>
+
+<style>
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-block:24px 8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{border:1px solid var(--line);background:var(--card);padding:9px 14px;border-radius:999px;font-size:15px;min-height:44px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{flex:1 1 220px;max-width:320px}
+.search input{width:100%;font-size:16px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.sample{font-size:13px;color:var(--soft);margin:4px 0 0}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-block:16px 56px}
+.post{display:block;text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:22px;transition:transform .15s,border-color .15s}
+.post:hover{transform:translateY(-2px);border-color:var(--acc)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--band);margin-bottom:10px}
+.tag.ax{background:var(--acc);color:#fff}
+.post h3{font-size:20px;line-height:1.35;margin:0 0 8px;letter-spacing:-.02em}
+.post p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.post time{font-size:13px;color:var(--soft)}
+.empty{grid-column:1/-1;text-align:center;color:var(--soft);padding:40px 0}
+@media(max-width:700px){.list{grid-template-columns:minmax(0,1fr)}.search{max-width:none}}
+</style>
+<main class="wrap" id="listView">
+  <div class="bar">
+    <div class="tabs" id="tabs" role="group" aria-label="카테고리"></div>
+    <label class="search"><input id="q" type="search" placeholder="글 검색" aria-label="글 검색"></label>
+  </div>
+  <p class="sample">아래 글은 구성을 보여주기 위한 예시입니다.</p>
+  <div class="list" id="list"></div>
+</main>
+
+<style>
+.read{max-width:720px;margin:0 auto;padding:40px max(4vw,16px) 64px}
+.back{border:0;background:none;color:var(--soft);padding:10px 0;min-height:44px}
+.read h1{font-size:clamp(28px,4vw,40px);line-height:1.2;letter-spacing:-.03em;margin:8px 0 10px}
+.read .meta{color:var(--soft);font-size:14px;margin-bottom:28px}
+.read h2{font-size:22px;margin:32px 0 10px;letter-spacing:-.02em}
+.read p,.read li{font-size:17px}
+.note{background:var(--band);border-left:4px solid var(--acc);padding:14px 18px;border-radius:0 10px 10px 0;margin:24px 0}
+</style>
+<article class="read" id="readView" hidden></article>
+
+<style>
+.about{background:var(--band)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;padding-block:clamp(36px,5vw,64px)}
+.about h2{font-size:clamp(28px,3.6vw,38px);margin:0 0 12px;letter-spacing:-.03em;line-height:1.15}
+.about p{color:var(--soft);margin:0 0 12px}
+.tl{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 18px 20px}
+.tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ink)}
+.tl li.now::before{background:var(--acc)}
+.tl strong{display:block}
+.tl span{color:var(--soft);font-size:15px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr);gap:20px}}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:22px}
+</style>
+<section class="about" id="about"><div class="wrap">
+  <div>
+    <h2>현장의 질문을 도구로, 도구를 연구로</h2>
+    <p>게임, 광고·공간디자인 업계에서 10년 넘게 인사를 맡아 왔습니다. 성장하는 조직에서 평가·보상·규정을 처음부터 설계하고, 지금은 그 일에 AI를 붙이는 실험을 하고 있습니다.</p>
+    <p>관심 주제: AI 기반 평가·육성, 인사 데이터 자동화, 중소기업 HR 운영</p>
+    <p>이 블로그도 직접 설계하고 만들었습니다. <a href="#build-log">만든 과정 보기</a></p>
+  </div>
+  <ol class="tl">
+    <li class="now"><strong>광고·공간디자인 기업 인사총무팀장</strong><span>평가·승진제도 개편, 규정 제정, 사내 HR 도구 구축</span></li>
+    <li><strong>게임 기업 인사 담당</strong><span>평가·보상·노무 제도 운영</span></li>
+    <li><strong>고려대 노동대학원 인력관리학과 준비</strong><span>AI 시대 인력관리 원칙 연구</span></li>
+    <li><strong>학습 중</strong><span>AICE, 경영지도사(인적자원관리)</span></li>
+  </ol>
+</div></section>
+<style>
+.sign{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.sign .mono{width:24px;height:24px;font-size:13px;border-radius:7px}
+.sign:hover u{color:var(--acc)}
+</style>
+<footer><div class="wrap"><a class="sign" href="#build-log"><span class="mono" aria-hidden="true">H</span><span>Designed &amp; built by H · 인사팀장이 직접 만든 블로그 <u>만든 과정 보기</u></span></a><span>© 2026 HR × AX Lab · 문의는 링크드인 메시지로</span></div></footer>
+
+<script>
+{
+const CATS=['전체','HR AX 실험실','인사 인사이트','연구노트'];
+const POSTS=[
+ {id:'build-log',cat:'HR AX 실험실',date:'2026-12-18',title:'인사팀장이 블로그를 직접 만들면 무엇이 달라질까?',sum:'블로그 플랫폼 대신 AI와 함께 이 사이트를 직접 만든 이유와 과정을 기록했습니다.',
+  body:'<h2>왜 직접 만들었나</h2><p>HR AX를 이야기하면서 남이 만든 틀에 글만 올리는 건 어울리지 않았습니다. 이 블로그 자체를 첫 번째 결과물로 삼기로 했습니다.</p><h2>어떻게 만들었나</h2><ul><li>참고: 국내 HR 기업 블로그의 카테고리·글 카드 구조</li><li>제작: AI에게 구조와 디자인을 설명하고 HTML로 받은 뒤 수정</li><li>공개: GitHub Pages로 무료 호스팅</li></ul><h2>앞으로</h2><p>글은 주 1회 올리고, 만든 도구마다 문제 → 구조 → 막힌 점 → 배운 점 순서로 정리합니다.</p><div class="note">배운 점: 코드를 쓰는 능력보다 원하는 결과를 정확히 설명하는 능력이 더 중요했습니다. 인사 업무에서 요구사항을 정리하던 방식이 그대로 쓰였습니다.</div>'},
+ {id:'leader-app',cat:'HR AX 실험실',date:'2026-12-14',title:'코딩 없이 팀장 리더십 관찰지표 웹앱을 만들 수 있을까?',sum:'본부장이 사건마다 팀장을 관찰해 기록하는 도구를 구글 시트와 앱스 스크립트로 만든 과정을 정리했습니다.',
+  body:'<h2>왜 만들었나</h2><p>연말 평가 때만 기억에 의존해 팀장을 평가하면 최근 사건만 남습니다. 평소에 짧게 기록하고, 여러 관점으로 누적해 보는 장치가 필요했습니다.</p><h2>구조</h2><ul><li>입력: 본부장이 사건 하나당 관찰 내용과 관점을 기록</li><li>저장: 구글 시트에 자동 누적</li><li>조회: 팀장별·관점별 누적 비교 화면</li></ul><h2>막혔던 지점</h2><p>권한 설정과 입력 화면 구성이 가장 오래 걸렸습니다. 앱스 스크립트 배포 권한을 조직 내부로 제한하는 설정을 먼저 정해야 합니다.</p><div class="note">배운 점: 도구보다 "무엇을 관찰할지" 정의하는 데 시간이 더 들었습니다. 관찰 관점이 정리돼야 화면이 나옵니다.</div>'},
+ {id:'hr-letter',cat:'HR AX 실험실',date:'2026-12-21',title:'사내 HR 레터, 읽혔는지 어떻게 알 수 있을까?',sum:'레터 게시, 반응 통계, 교육 신청을 한 곳에 모은 사내 사이트를 만든 이야기입니다.',body:'<p>본문 작성 예정입니다.</p>'},
+ {id:'why-ax',cat:'인사 인사이트',date:'2026-12-07',title:'인사팀장은 왜 AI 도구를 직접 만들어야 할까?',sum:'외부 솔루션을 기다리기보다 현업이 직접 만들 때 생기는 차이를 정리했습니다.',body:'<p>본문 작성 예정입니다.</p>'},
+ {id:'promo',cat:'인사 인사이트',date:'2026-12-28',title:'추천형 특별승진을 없애면 무엇이 달라질까?',sum:'승진제도 개편에서 추천 방식을 줄이고 기준을 명확히 할 때의 장단점을 살펴봅니다.',body:'<p>본문 작성 예정입니다.</p>'},
+ {id:'research-q',cat:'연구노트',date:'2027-01-04',title:'AI 평가 도구, 구성원은 언제 받아들일까?',sum:'대학원에서 다루고 싶은 연구 질문을 좁혀 가는 과정을 기록합니다.',body:'<p>본문 작성 예정입니다.</p>'}
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='전체';
+try{cat=localStorage.getItem('cat')||'전체'}catch(e){}
+if(!CATS.includes(cat))cat='전체';
+const fmt=d=>d.replace(/-/g,'.');
+$('#nPost').textContent=POSTS.length;
+function tabs(){$('#tabs').innerHTML=CATS.map(c=>`<button type="button" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+function list(){
+ const q=$('#q').value.trim().toLowerCase();
+ const rows=POSTS.filter(p=>(cat==='전체'||p.cat===cat)&&(!q||(p.title+p.sum).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+ $('#list').innerHTML=rows.length?rows.map(p=>`<a class="post" href="#${esc(p.id)}"><span class="tag ${p.cat==='HR AX 실험실'?'ax':''}">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p><time>${fmt(p.date)}</time></a>`).join(''):'<p class="empty">찾는 글이 없습니다.</p>';
+}
+function route(){
+ const id=location.hash.slice(1);const p=POSTS.find(x=>x.id===id);
+ const r=$('#readView');
+ if(p){
+  r.innerHTML=`<button class="back" type="button" id="back">← 글 목록</button><span class="tag ${p.cat==='HR AX 실험실'?'ax':''}">${esc(p.cat)}</span><h1>${esc(p.title)}</h1><div class="meta">${fmt(p.date)}</div>${p.body}`;
+  r.hidden=false;$('#listView').hidden=true;$('.hero').hidden=true;$('#about').hidden=true;window.scrollTo(0,0);
+  $('#back').onclick=()=>{location.hash='home'};
+ }else{
+  r.hidden=true;$('#listView').hidden=false;$('.hero').hidden=false;$('#about').hidden=false;
+ }
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;try{localStorage.setItem('cat',cat)}catch(err){}tabs();list()});
+$('#q').addEventListener('input',list);
+window.addEventListener('hashchange',route);
+tabs();list();route();
+}
+</script>
+</body>
+</html>
