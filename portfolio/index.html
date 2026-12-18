@@ -99,7 +99,16 @@ h2{font-size:clamp(24px,3.2vw,34px);line-height:1.2;letter-spacing:-.03em;margin
 .chrome i{width:9px;height:9px;border-radius:50%;background:var(--bar)}
 .chrome span{margin-left:8px;font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .scrbody{padding:16px;min-height:260px}
-.shot{display:block;width:100%;height:auto}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;min-width:0}
+.sl img{display:block;width:100%;height:auto}
+.chrome .cnt{margin-left:auto;font-size:12px;font-weight:600;color:var(--soft);font-variant-numeric:tabular-nums}
+.carnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.cbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;display:grid;place-items:center}
+.cbtn:hover{border-color:var(--acc);color:var(--acc)}
+.ctext{font-size:15px;font-weight:600;text-align:center;flex:1}
+
 .caption{font-size:13px;color:var(--soft);margin:8px 2px 0}
 .steps4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:8px}
 .st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
@@ -167,7 +176,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 <script>
 {
 const TABS=[['home','개요'],['systems','HR 시스템'],['hiring','채용·정착'],['reward','평가·보상'],['labor','노무 리스크'],['cost','인건비·재무']];
-const SHOT=new Set(['letter','leader','member','promo','dash']);
+const SHOT={letter:['레터 메인','카테고리별 레터 목록','HR에 말하기 · 주제 제안'],leader:['팀장 비교','팀장별 리포트','관찰 기록하기'],member:['팀원 비교','팀원별 리포트','관찰 기록하기'],promo:['회차 요약','점수컷 시뮬레이터','평가 진행 현황'],dash:['경영진 요약','인원·인건비 추이','인력 배치·충원']};
 const TOOLS='Google Sheets · Apps Script · AI 코딩(Claude)';
 
 /* 예시 화면 */
@@ -270,7 +279,7 @@ const HOME=()=>`
 const SYSTEMS=()=>`<section class="sec"><div class="wrap">
  <span class="tag ax">HR AX</span><h2 style="margin-top:10px">직접 만든 HR 시스템 6종</h2>
  <p class="lead">개발자 없이 구글 시트와 앱스 스크립트, AI 코딩으로 만들었습니다. 각 도구를 누르면 왜 만들었는지, 어떻게 만들고 쓰는지, 무엇이 달라지는지 볼 수 있습니다.</p>
- <div class="grid">${APPS.map(a=>`<a class="tile" href="#app-${a.id}">${SHOT.has(a.id)?`<img class="thumb" src="img/${a.id}.jpg" alt="" loading="lazy">`:''}<span class="tag">${a.area}</span><h3>${a.name}</h3><p>${a.one}</p><span class="go">사례 보기 →</span></a>`).join('')}</div>
+ <div class="grid">${APPS.map(a=>`<a class="tile" href="#app-${a.id}">${SHOT[a.id]?`<img class="thumb" src="img/${a.id}-1.jpg" alt="" loading="lazy">`:''}<span class="tag">${a.area}</span><h3>${a.name}</h3><p>${a.one}</p><span class="go">사례 보기 →</span></a>`).join('')}</div>
 </div></section>`;
 
 const li=x=>x.map(v=>`<li>${v}</li>`).join('');
@@ -279,8 +288,11 @@ const APP=a=>{const i=APPS.indexOf(a),pv=APPS[i-1],nx=APPS[i+1];return`<div clas
  <div class="apphead">
   <div><span class="tag">${a.area}</span><h1 style="margin-top:10px">${a.name}</h1><p class="lead" style="margin:0">${a.one}</p>
    <dl class="facts"><div><dt>제작</dt><dd>기획·설계·제작 1인</dd></div><div><dt>도구</dt><dd>${TOOLS}</dd></div><div><dt>비용</dt><dd>외부 솔루션 없이 0원</dd></div></dl></div>
-  <figure style="margin:0"><div class="screen"><div class="chrome"><i></i><i></i><i></i><span>${a.name}</span></div>${SHOT.has(a.id)?`<img class="shot" src="img/${a.id}.jpg" alt="${a.name} 실제 화면" width="800" height="600" loading="lazy">`:`<div class="scrbody">${MOCK[a.id]}</div>`}</div>
-   <figcaption class="caption">${SHOT.has(a.id)?'실제 화면 · 직원 이름, 내부 수치, 회사명은 흐리게 처리했습니다':'화면 구성 예시 · 이름과 수치는 가상 데이터입니다'}</figcaption></figure>
+  <figure style="margin:0">${SHOT[a.id]?`<div class="screen"><div class="chrome"><i></i><i></i><i></i><span>${a.name}</span><b class="cnt">1 / ${SHOT[a.id].length}</b></div>
+   <div class="car" tabindex="0" aria-label="${a.name} 화면 슬라이드">${SHOT[a.id].map((c,i)=>`<div class="sl"><img src="img/${a.id}-${i+1}.jpg" alt="${a.name} · ${c}" width="800" height="600" loading="${i?'lazy':'eager'}"></div>`).join('')}</div></div>
+   <div class="carnav"><button type="button" class="cbtn" data-d="-1" aria-label="이전 화면">‹</button><span class="ctext">${SHOT[a.id][0]}</span><button type="button" class="cbtn" data-d="1" aria-label="다음 화면">›</button></div>
+   <figcaption class="caption">실제 화면 · 직원 이름, 내부 수치, 회사명은 흐리게 처리했습니다</figcaption>`:`<div class="screen"><div class="chrome"><i></i><i></i><i></i><span>${a.name}</span></div><div class="scrbody">${MOCK[a.id]}</div></div>
+   <figcaption class="caption">화면 구성 예시 · 이름과 수치는 가상 데이터입니다</figcaption>`}</figure>
  </div>
  <div class="steps4">
   <div class="st"><h3>왜 만들었나</h3><ul>${li(a.why)}</ul></div>
@@ -332,6 +344,9 @@ function route(){
  tabs.innerHTML=TABS.map(([k,v])=>`<a href="#${k}"${k===tab?' aria-current="page"':''}>${v}</a>`).join('');
  window.scrollTo(0,0);
 }
+view.addEventListener('click',e=>{const b=e.target.closest('.cbtn');if(!b)return;const c=view.querySelector('.car');if(c)c.scrollBy({left:c.clientWidth*+b.dataset.d,behavior:'smooth'})});
+view.addEventListener('keydown',e=>{const c=e.target.closest&&e.target.closest('.car');if(!c)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();c.scrollBy({left:c.clientWidth*(e.key==='ArrowRight'?1:-1),behavior:'smooth'})}});
+view.addEventListener('scroll',e=>{const c=e.target;if(!c.classList||!c.classList.contains('car'))return;const i=Math.round(c.scrollLeft/c.clientWidth),id=(location.hash.slice(5)),caps=SHOT[id];if(!caps)return;const k=Math.max(0,Math.min(caps.length-1,i));const f=c.closest('figure');f.querySelector('.cnt').textContent=(k+1)+' / '+caps.length;f.querySelector('.ctext').textContent=caps[k]},true);
 window.addEventListener('hashchange',route);
 route();
 }
