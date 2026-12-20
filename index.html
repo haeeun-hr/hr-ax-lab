@@ -33,13 +33,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .logo b{color:var(--acc)}
 .logo{display:inline-flex;align-items:center;gap:10px}
 .mono{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;position:relative;flex:none}
+.mono::before{content:"H"}
 .mono::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav a{text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;color:var(--soft)}
 .nav a:hover{background:var(--band);color:var(--ink)}
 </style>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#home"><span class="mono" aria-hidden="true">H</span><span>HR <b>×</b> AX Lab</span></a>
+  <a class="logo" href="#home"><span class="mono" aria-hidden="true"></span><span>HR <b>×</b> AX Lab</span></a>
   <nav class="nav"><a href="#home">글 목록</a><a href="#about">About</a></nav>
 </div></header>
 
@@ -159,7 +160,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;p
 .sign .mono{width:24px;height:24px;font-size:13px;border-radius:7px}
 .sign:hover u{color:var(--acc)}
 </style>
-<footer><div class="wrap"><a class="sign" href="#build-log"><span class="mono" aria-hidden="true">H</span><span>Designed &amp; built by H · 인사팀장이 직접 만든 블로그 <u>만든 과정 보기</u></span></a><span>© 2026 HR × AX Lab · 문의는 링크드인 메시지로</span></div></footer>
+<footer><div class="wrap"><a class="sign" href="#build-log"><span class="mono" aria-hidden="true"></span><span>Designed &amp; built by H · 인사팀장이 직접 만든 블로그 <u>만든 과정 보기</u></span></a><span>© 2026 HR × AX Lab · 문의는 링크드인 메시지로</span></div></footer>
 
 <script>
 {
