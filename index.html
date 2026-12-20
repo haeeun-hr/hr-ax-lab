@@ -59,7 +59,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div>
     <h1>인사팀장이 AI로 인사를 바꾸는 기록</h1>
     <p>평가·보상·조직문화 현장에서 직접 만든 HR 도구와 그 과정에서 얻은 질문을 남깁니다. 코드를 몰라도 시작할 수 있는 방법을 공유합니다.</p>
-    <div class="stats"><div><strong id="nPost">0</strong>기록</div><div><strong>10년+</strong>인사 실무</div><div><strong>3개</strong>업종 경험</div></div>
+    <div class="stats"><div><strong id="nPost">8</strong>기록</div><div><strong>10년+</strong>인사 실무</div><div><strong>3개</strong>업종 경험</div></div>
   </div>
   <svg class="art" viewBox="0 0 520 360" role="img" aria-label="시트, 웹앱, 레터 카드가 구성원 노드로 연결되는 실험대 그림">
     <defs>
@@ -107,10 +107,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <main class="wrap" id="listView">
   <div class="bar">
-    <div class="tabs" id="tabs" role="group" aria-label="카테고리"></div>
+    <div class="tabs" id="tabs" role="group" aria-label="카테고리"><button type="button" aria-pressed="true" data-c="전체">전체</button><button type="button" aria-pressed="false" data-c="HR AX 실험실">HR AX 실험실</button><button type="button" aria-pressed="false" data-c="인사 인사이트">인사 인사이트</button><button type="button" aria-pressed="false" data-c="연구노트">연구노트</button></div>
     <label class="search"><input id="q" type="search" placeholder="글 검색" aria-label="글 검색"></label>
   </div>
-    <div class="list" id="list"></div>
+    <div class="list" id="list"><a class="post" href="#build-log"><span class="tag ax">HR AX 실험실</span><h3>인사팀장이 블로그를 직접 만들면 무엇이 달라질까?</h3><p>블로그 플랫폼 대신 AI와 함께 이 사이트를 직접 만든 이유와 과정을 기록했습니다.</p><time>2026.12.18</time></a><a class="post" href="#leader-app"><span class="tag ax">HR AX 실험실</span><h3>코딩 없이 팀장 리더십 관찰지표 웹앱을 만들 수 있을까?</h3><p>본부장이 사건마다 팀장을 관찰해 기록하는 도구를 구글 시트와 앱스 스크립트로 만든 과정을 정리했습니다.</p><time>2026.12.18</time></a><a class="post" href="#hr-letter"><span class="tag ax">HR AX 실험실</span><h3>사내 HR 레터, 읽혔는지 어떻게 알 수 있을까?</h3><p>레터 게시, 반응 수집, 교육 신청을 한 곳에 모은 사내 사이트를 만든 이야기입니다.</p><time>2026.12.18</time></a><a class="post" href="#promotion"><span class="tag ">인사 인사이트</span><h3>근속이 아니라 경험과 역량으로 승진을 판정하려면?</h3><p>추천 중심 승진을 줄이고 경험 충족과 역량 검증 두 단계로 승진을 판정하는 구조를 설계하며 정리한 원칙입니다.</p><time>2026.12.18</time></a><a class="post" href="#disability-levy"><span class="tag ">인사 인사이트</span><h3>장애인 고용부담금, 이미 낸 돈도 돌려받을 수 있을까?</h3><p>인사기록을 다시 살펴 수년간 낸 부담금 6,000만원을 환급받은 경험에서 정리한 점검 포인트입니다.</p><time>2026.12.18</time></a><a class="post" href="#interview-gap"><span class="tag ">인사 인사이트</span><h3>면접관마다 점수가 다르다면, 무엇부터 바꿔야 할까?</h3><p>면접관 간 점수 편차를 약 60% 줄인 경험을 바탕으로 면접 평가 표준화 순서를 정리했습니다.</p><time>2026.12.18</time></a><a class="post" href="#ai-guide"><span class="tag ax">HR AX 실험실</span><h3>직원 AI 사용 가이드, 왜 보안 기준부터 써야 할까?</h3><p>사내 AI 사용 가이드를 만들기 시작하며 첫 장을 보안 기준으로 정한 이유를 정리했습니다.</p><time>2026.12.18</time></a><a class="post" href="#research-q"><span class="tag ">연구노트</span><h3>AI 평가 도구, 구성원은 언제 받아들일까?</h3><p>HR 도구를 만들며 생긴 질문을 연구 질문으로 좁혀 가는 과정을 기록합니다.</p><time>2026.12.18</time></a></div>
 </main>
 
 <style>
@@ -151,8 +151,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;p
   <ol class="tl">
     <li class="now"><strong>광고·공간디자인 기업 인사총무팀장</strong><span>평가·승진제도 개편, 규정 제정, 사내 HR 도구 구축</span></li>
     <li><strong>게임 기업 인사 담당</strong><span>평가·보상·노무 제도 운영</span></li>
-    <li><strong>고려대 노동대학원 인력관리학과 준비</strong><span>AI 시대 인력관리 원칙 연구</span></li>
-    <li><strong>학습 중</strong><span>AICE, 경영지도사(인적자원관리)</span></li>
   </ol>
 </div></section>
 <style>
@@ -212,7 +210,7 @@ const POSTS=[
 <h2>함께 만드는 것</h2><p>가이드만으로는 관리가 안 되어, 사내 AI 사용 현황과 비용, 보안 이슈를 한 곳에서 보는 관리 시트를 같이 만들 계획입니다.</p>
 <h2>현재 상태</h2><p>2027년 1분기 완성을 목표로 보안 항목부터 작성하고 있습니다. 완성되면 활용 사례 편을 이어서 정리하겠습니다.</p>
 <div class="note">배운 점: AI 가이드는 금지 목록이 아니라, 안심하고 쓰게 만드는 기준이어야 합니다.</div>`},
- {id:'research-q',cat:'연구노트',date:'2026-12-18',title:'AI 평가 도구, 구성원은 언제 받아들일까?',sum:'대학원에서 다루고 싶은 연구 질문을 실무 경험에서 좁혀 가는 과정을 기록합니다.',
+ {id:'research-q',cat:'연구노트',date:'2026-12-18',title:'AI 평가 도구, 구성원은 언제 받아들일까?',sum:'HR 도구를 만들며 생긴 질문을 연구 질문으로 좁혀 가는 과정을 기록합니다.',
   body:`<h2>질문이 생긴 지점</h2><p>평가·관찰 도구를 직접 만들면서, 도구가 정교해질수록 오히려 구성원이 불편해할 수 있다는 걱정이 생겼습니다. "기록된다"는 사실 자체가 부담이 되기 때문입니다.</p>
 <h2>좁혀 가는 연구 질문</h2><p>중소기업이 AI 기반 평가·육성 도구를 도입할 때, 구성원의 수용성에 영향을 주는 요인은 무엇인가?</p>
 <h2>지금 떠올린 후보 요인</h2><ul><li>절차 공정성: 기준이 공개되고 설명되는가</li><li>투명성: 누가 무엇을 볼 수 있는지 알고 있는가</li><li>활용 목적: 처벌용인가, 성장 피드백용인가</li><li>관리자 신뢰: 기록하는 사람을 믿는가</li></ul>
