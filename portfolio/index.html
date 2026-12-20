@@ -176,7 +176,7 @@ footer .wrap{padding-block:20px;display:flex;justify-content:space-between;flex-
 <script>
 {
 const TABS=[['home','개요'],['systems','HR 시스템'],['reward','평가·보상'],['labor','노무 리스크'],['cost','인건비·재무'],['ops','직무·운영'],['hiring','채용·정착']];
-const SHOT={letter:['레터 메인','카테고리별 레터 목록','HR에 말하기 · 주제 제안'],talent:['팀장 비교 (통합 전 화면)','팀원별 리포트 (통합 전 화면)','관찰 기록하기 (통합 전 화면)'],promo:['회차 요약','점수컷 시뮬레이터','평가 진행 현황'],dash:['경영진 요약','인원·인건비 추이','인력 배치·충원']};
+const SHOT={letter:['레터 메인','카테고리별 레터 목록','HR에 말하기 · 주제 제안'],talent:['대시보드','팀장 비교','팀원 비교','개인 리포트','개선 과제·보고'],promo:['회차 요약','점수컷 시뮬레이터','평가 진행 현황'],dash:['경영진 요약','노무 리스크','인원·인건비 추이','인력 배치·충원']};
 const TOOLS='Google Sheets · Apps Script · AI 코딩(Claude)';
 
 /* 예시 화면 */
@@ -285,7 +285,7 @@ const APP=a=>{const i=APPS.indexOf(a),pv=APPS[i-1],nx=APPS[i+1];return`<div clas
   <figure style="margin:0">${SHOT[a.id]?`<div class="screen"><div class="chrome"><i></i><i></i><i></i><span>${a.name}</span><b class="cnt">1 / ${SHOT[a.id].length}</b></div>
    <div class="car" tabindex="0" aria-label="${a.name} 화면 슬라이드">${SHOT[a.id].map((c,i)=>`<div class="sl"><img src="img/${a.id}-${i+1}.jpg" alt="${a.name} · ${c}" width="800" height="600" loading="${i?'lazy':'eager'}"></div>`).join('')}</div></div>
    <div class="carnav"><button type="button" class="cbtn" data-d="-1" aria-label="이전 화면">‹</button><span class="ctext">${SHOT[a.id][0]}</span><button type="button" class="cbtn" data-d="1" aria-label="다음 화면">›</button></div>
-   <figcaption class="caption">실제 화면 · 직원 이름, 내부 수치, 회사명은 흐리게 처리했습니다</figcaption>`:`<div class="screen"><div class="chrome"><i></i><i></i><i></i><span>${a.name}</span></div><div class="scrbody">${MOCK[a.id]}</div></div>
+   <figcaption class="caption">${a.id==='talent'?'실제 화면 · 앱의 예시 모드로 캡처해 이름과 점수는 모두 가상입니다':'실제 화면 · 직원 이름, 내부 수치, 회사명은 흐리게 처리했습니다'}</figcaption>`:`<div class="screen"><div class="chrome"><i></i><i></i><i></i><span>${a.name}</span></div><div class="scrbody">${MOCK[a.id]}</div></div>
    <figcaption class="caption">화면 구성 예시 · 이름과 수치는 가상 데이터입니다</figcaption>`}</figure>
  </div>
  <div class="steps4">
