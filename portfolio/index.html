@@ -23,6 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .mono{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;position:relative;flex:none}
+.mono::before{content:"H"}
 .mono::after{content:"";position:absolute;right:-3px;bottom:-3px;width:10px;height:10px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
 </style>
 </head>
@@ -42,7 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </style>
 <header class="top"><div class="wrap">
   <div class="bar">
-    <a class="who" href="#home"><span class="mono" aria-hidden="true">H</span><span>이해은 <small>Senior HR Manager</small></span></a>
+    <a class="who" href="#home"><span class="mono" aria-hidden="true"></span><span>이해은 <small>Senior HR Manager</small></span></a>
     <a class="mail" href="mailto:haeeun.hr@gmail.com">haeeun.hr@gmail.com</a>
   </div>
   <nav class="tabs" id="tabs" aria-label="카테고리"></nav>
@@ -337,13 +338,13 @@ const PAGES={
   ['퇴직연금 재정 리스크를 선제적으로 경영진에 보고','승진 의사결정 전에 비용 영향 확인','지원금 누락 위험 감소'],'재무 리스크 선제 점검')+CASE(PREV+'HR을 재무 성과를 만드는 기능으로','계획 없이 쓰이던 인건비를 지원금·외주·부담금까지 묶어 관리하고, 숨은 환급을 찾아냈습니다.','',
   ['인건비 계획 없이 채용, 지원금 활용 체계 미흡','외주 단가 기준이 없어 비용 통제 불가','장애인 고용 인정 대상 미신고로 수년간 부담금 납부'],
   ['퇴직 포지션 분석으로 신입 투입 가능 직무 정의, 지원금 연계 채용','외주 단가 재협상, 업체 관리에서 직접 관리로 전환','연말정산 서류 전수조사와 인사기록 재정비로 소급 청구'],
-  ['연간 고용장려금 1억 2,480만원','부담금 환급 약 6,000만원','외주 비용 600만원 절감'],'1.8억원+',
+  ['연간 고용장려금 1억 2,480만원','부담금 환급 약 6,000만원','외주 단가 300만원 절감, 업체 관리 수수료 구조 제거'],'1.8억원+',
   `<div class="scroll"><table class="t"><thead><tr><th>항목</th><th>내용</th><th class="n">금액</th></tr></thead><tbody>
   <tr><td>고용장려금</td><td>청년·신중년 채용 지원금</td><td class="n">연 1억 2,480만원</td></tr>
   <tr><td>부담금 환급 1</td><td>미신고분 1년치 소급 승인</td><td class="n">약 800만원</td></tr>
   <tr><td>부담금 환급 2</td><td>보훈 대상자 인정 3년치 소급</td><td class="n">약 5,200만원</td></tr>
-  <tr><td>외주 비용 절감</td><td>단가 재정립, 관리 수수료 절감</td><td class="n">600만원</td></tr>
-  <tr><td><b>지원금·환급 합계</b></td><td>외주 절감 600만원은 별도</td><td class="n"><b>약 1.8억원</b></td></tr></tbody></table></div>`),
+  <tr><td>외주 단가 재정립</td><td>인력별 단가 기준 재설정·협상</td><td class="n">300만원</td></tr><tr><td>관리 수수료 제거</td><td>업체 관리 → 직접 관리 전환</td><td class="n">1인 10만원 × 30명</td></tr>
+  <tr><td><b>지원금·환급 합계</b></td><td>외주 절감은 별도</td><td class="n"><b>약 1.8억원</b></td></tr></tbody></table></div>`),
  ops:()=>CASE(CUR+'흩어진 업무를 직무와 매뉴얼로 표준화','광고·공간디자인 기업에서 사람마다 다르게 하던 경영지원 업무를 직무 단위로 정리하고, 누구나 이어받을 수 있는 매뉴얼로 만들었습니다.','',
   ['업무 기준이 담당자 경험에 의존','업무 분장이 불명확해 담당자가 애매한 문의가 반복','신규 입사자가 업무를 익히는 기준이 없음'],
   ['인사총무 업무 113건(R&amp;R) 전수 분류','직무매뉴얼 4종, 업무매뉴얼 15종으로 체계화','인사총무팀 업무분장표 재정비','온보딩 마일스톤 보드 설계'],
